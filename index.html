@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祝您服刑愉快 — 羅孟均 個人作品集</title>
+  <meta name="description" content="羅孟均個人作品集，收錄畢業專題《祝您服刑愉快 Enjoy Your Term: The Infinite Cage》、2D 動畫預告片與分鏡、3D 場景渲染、黑糰插畫及周邊設計。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       嚴格三色系統：黑 (#000000)、白 (#FFFFFF)、紅 (#C73834)
+       色彩取自《祝您服刑愉快》專題展板標準色
+    ============================================================ */
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --red: #C73834;
+      --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --max-w: 1280px;
+      --nav-h: 72px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3.5vw, 36px);
+    }
+
+    /* ============================================================
+       1. 頂部導覽列（標準字主標題 + 首頁 / 作品集下拉 / 關於我）
+    ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      padding-block: 10px;
+      background: var(--white);
+    }
+
+    .nav-bar {
+      height: var(--nav-h);
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding-inline: clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding-block: 4px;
+    }
+
+    .brand img {
+      height: clamp(28px, 3.2vw, 40px);
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.8vw, 36px);
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      padding-block: 10px;
+      transition: color 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--red);
+    }
+
+    .nav-caret {
+      font-size: 0.65rem;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .nav-item:hover .nav-caret,
+    .nav-item.open .nav-caret {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      min-width: 132px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+      z-index: 150;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown,
+    .nav-item.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown button {
+      width: 100%;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .dropdown button:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--white);
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: calc(var(--nav-h) + 20px) 16px auto 16px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 140;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a,
+    .mobile-menu button {
+      text-align: left;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding-block: 4px;
+      transition: color 0.2s var(--ease);
+    }
+
+    .mobile-menu .mobile-sub {
+      display: flex;
+      gap: 16px;
+      padding-left: 16px;
+    }
+
+    .mobile-menu .mobile-sub button {
+      font-size: 0.95rem;
+      color: var(--red);
+    }
+
+    /* ============================================================
+       2. 首屏切換橫幅（首頁 > 介紹 > 作品，自動切換圖片）
+    ============================================================ */
+    .hero-section {
+      padding-block: 10px 28px;
+    }
+
+    .hero-panel {
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3.2vw, 38px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .crumb-btn {
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .crumb-btn:hover {
+      color: var(--red);
+    }
+
+    .crumb-btn.active {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .crumb-sep {
+      color: var(--red);
+      font-weight: 900;
+      user-select: none;
+    }
+
+    .hero-dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 32px);
+      align-items: stretch;
+    }
+
+    .hero-single {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .hero-media.dark-frame {
+      background: var(--black);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.65s var(--ease);
+      pointer-events: none;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-position: center;
+    }
+
+    .hero-slide.fit-cover img {
+      object-fit: cover;
+    }
+
+    .hero-slide.fit-contain img {
+      object-fit: contain;
+      padding: 12px;
+    }
+
+    .hero-dots {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+      background: var(--black);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--white);
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .hero-dot.active {
+      background: var(--red);
+      transform: scale(1.3);
+    }
+
+    .hero-card-tag {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .hero-card-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--white);
+    }
+
+    .hero-card-text {
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--white);
+    }
+
+    .hero-single-title {
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--white);
+    }
+
+    .hero-single-title span {
+      color: var(--red);
+    }
+
+    /* ============================================================
+       3. 分類篩選列（全部 / 專題 / 3D / 黑糰 / 其它）+ 動態模式
+    ============================================================ */
+    .filter-section {
+      padding-block: 16px 28px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill-btn {
+      padding: 10px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .pill-btn:hover {
+      background: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .gallery-hint {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--black);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .mode-toggle.active {
+      background: var(--red);
+    }
+
+    /* ============================================================
+       4. 4 欄作品卡片區（雙排展示，可切換靜態／動態節奏）
+    ============================================================ */
+    .grid-section {
+      padding-block: 12px 56px;
+    }
+
+    .works-row-block + .works-row-block {
+      margin-top: 48px;
+    }
+
+    .row-caption {
+      text-align: center;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--black);
+      margin-bottom: 22px;
+    }
+
+    .works-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(18px, 2.2vw, 28px);
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .works-grid-4.dynamic-mode .work-card:nth-child(odd) {
+      animation: floatA 4.6s ease-in-out infinite;
+    }
+
+    .works-grid-4.dynamic-mode .work-card:nth-child(even) {
+      animation: floatB 5.2s ease-in-out infinite;
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes floatB {
+      0%, 100% { transform: translateY(-6px); }
+      50% { transform: translateY(4px); }
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--black);
+      position: relative;
+    }
+
+    .work-thumb.bg-white {
+      background: var(--white);
+      border: 1px solid var(--black);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-position: center;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .work-thumb.fit-cover img {
+      object-fit: cover;
+    }
+
+    .work-thumb.fit-contain img {
+      object-fit: contain;
+      padding: 12px;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.06);
+    }
+
+    .work-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .work-title {
+      font-size: 0.96875rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--black);
+      transition: color 0.2s var(--ease);
+    }
+
+    .work-card:hover .work-title {
+      color: var(--red);
+    }
+
+    .work-desc {
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      color: var(--black);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       5. 2D 動畫預告片（自動播放、播放／暫停鍵）
+    ============================================================ */
+    .video-section {
+      padding-block: 24px 64px;
+    }
+
+    .video-card {
+      position: relative;
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-overlay-top {
+      position: absolute;
+      top: clamp(14px, 2.5vw, 28px);
+      left: clamp(14px, 2.5vw, 28px);
+      right: clamp(14px, 2.5vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .video-crumb {
+      background: var(--black);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      pointer-events: auto;
+    }
+
+    .video-crumb button {
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .video-crumb button:hover {
+      color: var(--white);
+    }
+
+    .video-label {
+      background: var(--red);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .video-controls {
+      position: absolute;
+      bottom: clamp(14px, 2.5vw, 28px);
+      left: clamp(14px, 2.5vw, 28px);
+      right: clamp(14px, 2.5vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 5;
+    }
+
+    .video-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-ctrl-btn {
+      background: var(--black);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .video-ctrl-btn:hover {
+      background: var(--red);
+    }
+
+    .video-progress {
+      flex: 1;
+      height: 4px;
+      background: var(--white);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================================
+       6. 2 欄觸碰縮放細節區（移動游標或點擊放大）
+    ============================================================ */
+    .zoom-section {
+      padding-block: 16px 68px;
+    }
+
+    .section-head-center {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--black);
+    }
+
+    .section-subtitle {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--red);
+    }
+
+    .zoom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 32px);
+    }
+
+    .zoom-card {
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .zoom-card.light {
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
+    }
+
+    .zoom-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: var(--black);
+    }
+
+    .zoom-card.light .zoom-stage {
+      background: var(--white);
+    }
+
+    .zoom-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 16px;
+      transform-origin: center center;
+      transition: transform 0.25s var(--ease);
+      will-change: transform;
+    }
+
+    .zoom-stage.zooming img {
+      transform: scale(2.2);
+      transition: transform 0.08s linear;
+    }
+
+    .zoom-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--red);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .zoom-info {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .zoom-title {
+      font-size: 1.0625rem;
+      font-weight: 900;
+    }
+
+    .zoom-desc {
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       7. 水平自動滾動與拖曳輪播區
+    ============================================================ */
+    .marquee-section {
+      padding-block: 16px 76px;
+      overflow: hidden;
+    }
+
+    .carousel-viewport {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding-inline: clamp(16px, 3.5vw, 36px);
+      padding-block: 8px;
+    }
+
+    .carousel-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+    }
+
+    .slide-card {
+      flex: 0 0 clamp(250px, 26vw, 330px);
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .slide-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .slide-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .slide-thumb.dark {
+      background: var(--black);
+    }
+
+    .slide-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .slide-thumb.contain img {
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .slide-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slide-cat {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--red);
+    }
+
+    .slide-title {
+      font-size: 0.96875rem;
+      font-weight: 900;
+    }
+
+    .slide-desc {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       8. 尾頁（3 欄：關於 / 聯絡 / 其他 + 底部兩條資訊列）
+    ============================================================ */
+    .site-footer {
+      padding-block: 16px 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .footer-card {
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .footer-card h3 {
+      font-size: 1.125rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--red);
+    }
+
+    .footer-card p {
+      font-size: 0.875rem;
+      line-height: 1.75;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .footer-list a,
+    .footer-list button {
+      color: var(--white);
+      text-align: left;
+      transition: color 0.2s var(--ease);
+    }
+
+    .footer-list a:hover,
+    .footer-list button:hover {
+      color: var(--red);
+    }
+
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--red);
+      color: var(--white);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      width: fit-content;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .copy-pill:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .footer-strip {
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-top: 12px;
+    }
+
+    .footer-strip.red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .footer-strip-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-strip a:hover {
+      color: var(--red);
+    }
+
+    .footer-strip.red a:hover {
+      color: var(--black);
+    }
+
+    /* ============================================================
+       燈箱檢視（全黑極簡大圖與說明）
+    ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: var(--black);
+      color: var(--white);
+      display: none;
+      flex-direction: column;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(18px, 4vw, 40px);
+      flex-shrink: 0;
+    }
+
+    .lightbox-counter {
+      font-size: 0.875rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lightbox-close {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--white);
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .lightbox-close:hover {
+      color: var(--red);
+      transform: rotate(90deg);
+    }
+
+    .lightbox-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+      gap: clamp(20px, 4vw, 48px);
+      align-items: center;
+      padding: 0 clamp(18px, 4vw, 48px) 20px;
+      overflow-y: auto;
+    }
+
+    .lightbox-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-height: 70vh;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+
+    .lightbox-stage.bg-white img {
+      background: var(--white);
+      padding: 14px;
+    }
+
+    .lightbox-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 480px;
+    }
+
+    .lightbox-cat {
+      font-size: 0.8125rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--red);
+    }
+
+    .lightbox-title {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .lightbox-desc {
+      font-size: 0.9375rem;
+      line-height: 1.85;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px clamp(18px, 4vw, 40px) 26px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-nav-btn {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--red);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .lightbox-nav-btn:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* ============================================================
+       RWD 響應式斷點
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .works-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-dual,
+      .hero-single,
+      .zoom-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox-body {
+        grid-template-columns: 1fr;
+        align-content: start;
+      }
+
+      .lightbox-stage,
+      .lightbox-stage img {
+        max-height: 52vh;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-list {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .works-grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .video-overlay-top {
+        flex-wrap: wrap;
+      }
+
+      .video-progress {
+        display: none;
+      }
+
+      .footer-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .works-grid-4.dynamic-mode .work-card { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂部導覽列 -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <div class="nav-bar">
+        <a href="#top" class="brand" id="brandHome" aria-label="祝您服刑愉快 首頁">
+          <img src="images/logo-title.png" alt="祝您服刑愉快" />
+        </a>
+
+        <nav aria-label="主導覽">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#hero" class="nav-link active" data-hero-jump="home">首頁</a>
+            </li>
+            <li class="nav-item" id="worksNavItem">
+              <button type="button" class="nav-link" id="worksDropdownBtn" aria-expanded="false" aria-haspopup="true">
+                <span>作品集</span>
+                <span class="nav-caret" aria-hidden="true">▼</span>
+              </button>
+              <div class="dropdown" role="menu">
+                <button type="button" role="menuitem" data-filter-jump="專題">專題</button>
+                <button type="button" role="menuitem" data-filter-jump="3D">3D</button>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="#footer" class="nav-link" data-hero-jump="about">關於我</a>
+            </li>
+          </ul>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="手機導覽選單">
+    <a href="#hero" data-hero-jump="home">首頁</a>
+    <a href="#gallery">作品集</a>
+    <div class="mobile-sub">
+      <button type="button" data-filter-jump="專題">專題</button>
+      <button type="button" data-filter-jump="3D">3D</button>
+    </div>
+    <a href="#footer" data-hero-jump="about">關於我</a>
+  </nav>
+
+  <main>
+    <!-- 2. 首屏切換橫幅（點擊 首頁 > 介紹 > 作品 切換內容與自動輪播） -->
+    <section class="hero-section" id="hero" aria-label="首屏作品與簡介展示">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-breadcrumb" role="tablist" aria-label="切換展示內容">
+            <button type="button" class="crumb-btn active" role="tab" aria-selected="true" data-mode="home">首頁</button>
+            <span class="crumb-sep" aria-hidden="true">&gt;</span>
+            <button type="button" class="crumb-btn" role="tab" aria-selected="false" data-mode="about">介紹</button>
+            <span class="crumb-sep" aria-hidden="true">&gt;</span>
+            <button type="button" class="crumb-btn" role="tab" aria-selected="false" data-mode="works">作品</button>
+          </div>
+
+          <div id="heroContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 分類篩選按鈕 -->
+    <section class="filter-section" id="gallery" aria-label="作品分類篩選">
+      <div class="container">
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="篩選分類"></div>
+      </div>
+    </section>
+
+    <!-- 4. 4 欄作品卡片區（兩組共 8 張，或依分類顯示全部） -->
+    <section class="grid-section" aria-label="精選作品列表">
+      <div class="container">
+        <div class="gallery-toolbar">
+          <p class="gallery-hint">點擊畫面圖片可放大檢視細節，或切換上方動態模式預覽不同作品節奏</p>
+          <button type="button" class="mode-toggle" id="motionToggle" aria-pressed="false">動態模式：關</button>
+        </div>
+
+        <div id="galleryRows"></div>
+      </div>
+    </section>
+
+    <!-- 5. 2D 動畫預告片（自動播放、播放／暫停鍵） -->
+    <section class="video-section" id="trailer" aria-label="2D 動畫預告片">
+      <div class="container">
+        <div class="video-card">
+          <video id="trailerVideo" src="2D動畫/預告片.mp4" autoplay muted loop playsinline preload="metadata"></video>
+
+          <div class="video-overlay-top">
+            <div class="video-crumb">
+              介紹 &gt; 作品 &gt; <button type="button" id="jumpStoryboard">分鏡</button>
+            </div>
+            <span class="video-label">2D 動畫－預告片</span>
+          </div>
+
+          <div class="video-controls">
+            <div class="video-btn-group">
+              <button type="button" class="video-ctrl-btn" id="playPauseBtn">暫停</button>
+              <button type="button" class="video-ctrl-btn" id="muteBtn">開啟聲音</button>
+            </div>
+            <div class="video-progress" id="videoProgress" aria-label="播放進度">
+              <div class="video-progress-fill" id="videoProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 2 欄觸碰縮放大小圖片 -->
+    <section class="zoom-section" id="zoom" aria-labelledby="zoomTitle">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title" id="zoomTitle">觸碰縮放大小 圖片</h2>
+          <p class="section-subtitle">移動游標或點擊可放大細節</p>
+        </div>
+
+        <div class="zoom-grid" id="zoomGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. 滑動與自動滾動圖片 -->
+    <section class="marquee-section" id="storyboard" aria-labelledby="marqueeTitle">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title" id="marqueeTitle">滑動和自動滾動 圖片</h2>
+          <p class="section-subtitle">可左右拖曳滑動，懸停自動暫停</p>
+        </div>
+      </div>
+
+      <div class="carousel-viewport" id="carouselViewport" aria-label="可拖曳自動滾動作品列">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. 尾頁（3 欄：關於 / 聯絡 / 其他 + 底部兩條資訊列） -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-card">
+          <div class="footer-card-head">
+            <img src="專題/04專題頭像/專題製作團隊成員：羅孟均.png" alt="羅孟均 頭像" class="footer-avatar" />
+            <h3>關於</h3>
+          </div>
+          <p>
+            創作者羅孟均。專注於黑、白、紅高對比視覺敘事，創作橫跨 2D 動畫、角色設計、3D 場景建置與平面周邊。畢業專題《祝您服刑愉快》由林玲光老師指導。
+          </p>
+        </div>
+
+        <div class="footer-card">
+          <h3>聯絡</h3>
+          <ul class="footer-list">
+            <li><a href="mailto:hello@luomengjun.studio" id="footerEmail">hello@luomengjun.studio</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+            <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance ↗</a></li>
+          </ul>
+          <button type="button" class="copy-pill" id="copyEmailBtn">複製信箱</button>
+        </div>
+
+        <div class="footer-card">
+          <h3>其他</h3>
+          <ul class="footer-list">
+            <li><button type="button" data-filter-jump="專題">畢業專題《祝您服刑愉快》</button></li>
+            <li><button type="button" data-filter-jump="3D">3D 場景與模型練習</button></li>
+            <li><button type="button" data-filter-jump="黑糰">黑糰插畫與節日明信片</button></li>
+            <li><a href="#trailer">2D 動畫預告片</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-strip">
+        <div class="footer-strip-links">
+          <a href="#hero" data-hero-jump="home">首頁</a>
+          <a href="#gallery">作品集</a>
+          <a href="#trailer">預告片</a>
+          <a href="#zoom">細節縮放</a>
+          <a href="#storyboard">分鏡輪播</a>
+        </div>
+        <a href="#top">回到頂部 ↑</a>
+      </div>
+
+      <div class="footer-strip red">
+        <span>© 2026 羅孟均 — 祝您服刑愉快 Enjoy Your Term: The Infinite Cage</span>
+        <span>色彩系統：#000000 / #FFFFFF / #C73834</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 燈箱檢視 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lbCounter">01 / 01</span>
+      <button type="button" class="lightbox-close" id="lbClose" aria-label="關閉預覽">×</button>
+    </div>
+
+    <div class="lightbox-body" id="lbBody">
+      <div class="lightbox-stage" id="lbStage">
+        <img id="lbImage" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <p class="lightbox-cat" id="lbCategory"></p>
+        <h3 class="lightbox-title" id="lbTitle"></h3>
+        <p class="lightbox-desc" id="lbDesc"></p>
+      </div>
+    </div>
+
+    <div class="lightbox-nav">
+      <button type="button" class="lightbox-nav-btn" id="lbPrev">← 上一件</button>
+      <button type="button" class="lightbox-nav-btn" id="lbNext">下一件 →</button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       作品資料庫（直接對應專案內各資料夾的真實素材）
+    ============================================================ */
+    const WORKS = [
+      // 專題
+      {
+        src: "專題/海報/海報.jpg",
+        title: "《祝您服刑愉快》主視覺海報",
+        category: "專題",
+        desc: "以黑白棋盤、懸吊鳥籠與朱紅鐵籠為核心意象，呼應英文副標 Enjoy Your Term: The Infinite Cage，呈現主角受困體制卻渾然不覺的怪誕張力。",
+        bg: "black",
+        fit: "contain"
+      },
+      {
+        src: "專題/展板/展版.jpg",
+        title: "畢業專題展板設計",
+        category: "專題",
+        desc: "完整呈現故事大綱、創作動機、標準字演變、角色設計、主視覺海報與周邊貼圖，並定義黑、白、紅（#C73834）三大標準色。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/01周邊商品/D 明信片/明信片 橫-正面01.png",
+        title: "主視覺橫式明信片",
+        category: "專題",
+        desc: "延伸主視覺重新構圖的橫式明信片，強化中央紅籠與齒輪羽翼的對稱節奏。",
+        bg: "black",
+        fit: "cover"
+      },
+      {
+        src: "專題/01周邊商品/A 名牌/工作證 名牌.png",
+        title: "周邊商品・管理人員工作證",
+        category: "專題",
+        desc: "將展場工作證包裝為「獄－管理人員」識別證，搭配 ID 編號與主視覺齒輪元素，強化沉浸式觀展體驗。",
+        bg: "black",
+        fit: "contain"
+      },
+      {
+        src: "專題/01周邊商品/B 門票/橫 門票正面.png",
+        title: "周邊商品・入場門票",
+        category: "專題",
+        desc: "以「刑期：終身」與紅色「入場資格合格品」印章打造黑色幽默票券，搭配機械鳥籠與條碼細節。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/02角色/主角-小百 三視圖.jpg",
+        title: "主角「小百」三視圖",
+        category: "專題",
+        desc: "象徵人類初心的純白火柴人，佩戴學士帽與紅色領帶，極簡外型讓每位觀眾都能自我投射。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/02角色/其他配角01.png",
+        title: "配角群設計（上班族）",
+        category: "專題",
+        desc: "俐落黑白西裝搭配紅色領帶與手錶，對比精緻冷漠與疲憊不堪的職場剪影。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/01周邊商品/E 貼圖/全.PNG",
+        title: "小百日常貼圖全套（16款）",
+        category: "專題",
+        desc: "將主角轉化為實用又帶點吐槽感的日常貼圖，統一採用黑線白底與紅色文字語彙。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "2D動畫/分鏡/分鏡08.png",
+        title: "2D 動畫分鏡 08〈審視〉",
+        category: "專題",
+        desc: "巨大的鋼筆尖與印章壓向條碼臉孔的小百，強烈黑白對比刻畫被評分與規訓的窒息感。",
+        bg: "black",
+        fit: "cover"
+      },
+      {
+        src: "2D動畫/分鏡/分鏡19.png",
+        title: "2D 動畫分鏡 19〈無盡鳥籠〉",
+        category: "專題",
+        desc: "主角奔跑於無盡輸送帶，四周密布倒掛鳥籠，營造不斷重複循環的荒謬空間。",
+        bg: "black",
+        fit: "cover"
+      },
+      // 3D
+      {
+        src: "3D/商店 渲染圖-晚上.png",
+        title: "Bird Cage 商店・夜景渲染",
+        category: "3D",
+        desc: "延續專題鳥籠意象建置的 3D 迷你商店，屋頂金色鳥籠搭配暖黃街燈營造夜色氛圍。",
+        bg: "black",
+        fit: "cover"
+      },
+      {
+        src: "3D/商店 渲染圖-白天.png",
+        title: "Bird Cage 商店・日景渲染",
+        category: "3D",
+        desc: "日間光照版本的等距商店場景，清晰呈現紅白遮雨棚、木質花槽與金屬籠體材質層次。",
+        bg: "black",
+        fit: "cover"
+      },
+      {
+        src: "3D/小房間05-晚上.png",
+        title: "日式小房間・夜景渲染",
+        category: "3D",
+        desc: "透過書桌檯燈集中光束與窗外夜色對比，塑造安靜專注的深夜閱讀空間。",
+        bg: "black",
+        fit: "cover"
+      },
+      {
+        src: "3D/小房間04-白天.png",
+        title: "日式小房間・日景渲染",
+        category: "3D",
+        desc: "同一空間的日光版本，展現榻榻米紋理、牆面掛畫、書櫃與自然陰影的細膩過渡。",
+        bg: "white",
+        fit: "cover"
+      },
+      {
+        src: "3D/練習-場景01.jpg",
+        title: "3D 空間建模練習",
+        category: "3D",
+        desc: "弧形吧台與座位區配置練習，訓練家具比例與室內動線規劃。",
+        bg: "white",
+        fit: "contain"
+      },
+      // 黑糰
+      {
+        src: "黑糰/黑團01.jpg",
+        title: "黑糰・新年快樂舞獅",
+        category: "黑糰",
+        desc: "紅白喜慶燈籠與春聯構圖，黑糰戴著舞獅頭套與白糰一同拜年。",
+        bg: "white",
+        fit: "cover"
+      },
+      {
+        src: "黑糰/黑團02.jpg",
+        title: "黑糰・聖誕快樂",
+        category: "黑糰",
+        desc: "星空雪景與聖誕樹襯托紅帽黑糰與禮物盒，溫暖柔和的節日插畫。",
+        bg: "black",
+        fit: "cover"
+      },
+      {
+        src: "黑糰/黑團04.jpg",
+        title: "黑糰節日明信片陳列",
+        category: "黑糰",
+        desc: "聖誕與新年雙主題明信片排版展示，完整呈現正反面郵票與書寫欄細節。",
+        bg: "white",
+        fit: "cover"
+      },
+      {
+        src: "黑糰/黑團07.jpg",
+        title: "手繪節日明信片視覺",
+        category: "黑糰",
+        desc: "實體攝影風格的雙款節日明信片情境照，延伸插畫角色的周邊應用價值。",
+        bg: "white",
+        fit: "cover"
+      },
+      // 其它
+      {
+        src: "專題/01周邊商品/C 名片/名片 1正面.png",
+        title: "概念名片設計",
+        category: "其它",
+        desc: "結合機械牢籠線稿與「刑期：終身」標語的黑白個性化名片提案。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/02角色/主角-小百.png",
+        title: "主角「小百」動態立繪",
+        category: "其它",
+        desc: "表現小百奔跑姿態的高解析透明角色稿，用於海報、簡報與動畫合成。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/04專題頭像/專題製作團隊成員：羅孟均.png",
+        title: "創作者 Q 版頭像",
+        category: "其它",
+        desc: "以黑、白、紅三色繪製的個人形象頭像，手握紅色筆記本與鉛筆呼應創作日常。",
+        bg: "white",
+        fit: "contain"
+      },
+      {
+        src: "專題/03標準字設計/標準字-棄案01.png",
+        title: "標準字設計探索（棄案）",
+        category: "其它",
+        desc: "記錄《祝您服刑愉快》標準字發想階段的造型實驗與筆畫結構比較。",
+        bg: "white",
+        fit: "contain"
+      }
+    ];
+
+    /* 首屏自動切換內容資料 */
+    const HERO_MODES = {
+      home: {
+        type: "dual",
+        cards: [
+          {
+            tag: "Graduation Project / 專題介紹",
+            title: "《祝您服刑愉快》",
+            text: "透過怪誕視覺與黑色幽默敘事，描繪純白火柴人「小百」在名為社會的無限鳥籠中奔跑與妥協。全作以黑、白、紅三色貫穿海報、動畫分鏡與周邊設計。",
+            slides: [
+              { src: "專題/海報/海報.jpg", alt: "祝您服刑愉快 主視覺海報", fit: "contain", dark: true },
+              { src: "專題/展板/展版.jpg", alt: "畢業專題展板", fit: "contain", dark: false },
+              { src: "2D動畫/分鏡/分鏡08.png", alt: "2D動畫分鏡 審視", fit: "cover", dark: true },
+              { src: "專題/01周邊商品/D 明信片/明信片 橫-正面01.png", alt: "主視覺橫式明信片", fit: "cover", dark: true }
+            ]
+          },
+          {
+            tag: "3D Visualization / 3D 介紹",
+            title: "Bird Cage 與場景建置",
+            text: "從專題概念延伸至 3D 等距空間與燈光渲染，涵蓋日夜光影對比、材質表現與角色道具模型，持續探索平面與立體敘事的連結。",
+            slides: [
+              { src: "3D/商店 渲染圖-晚上.png", alt: "Bird Cage 商店 夜景", fit: "cover", dark: true },
+              { src: "3D/商店 渲染圖-白天.png", alt: "Bird Cage 商店 日景", fit: "cover", dark: true },
+              { src: "3D/小房間05-晚上.png", alt: "日式小房間 夜景", fit: "cover", dark: true },
+              { src: "3D/小房間04-白天.png", alt: "日式小房間 日景", fit: "cover", dark: false }
+            ]
+          }
+        ]
+      },
+      about: {
+        type: "single",
+        tag: "About Creator / 介紹",
+        title: "你好，我是<span>羅孟均</span>",
+        text: "熱愛以高對比色彩、俐落線條與反差感角色說故事。創作範疇涵蓋視覺設計、2D 動畫分鏡、3D 場景建置與插畫周邊開發。畢業專題《祝您服刑愉快》由林玲光老師指導完成。",
+        slides: [
+          { src: "專題/04專題頭像/專題製作團隊成員：羅孟均.png", alt: "羅孟均 Q版頭像", fit: "contain", dark: false },
+          { src: "專題/02角色/主角-小百 三視圖.jpg", alt: "主角小百三視圖", fit: "contain", dark: false },
+          { src: "黑糰/黑團01.jpg", alt: "黑糰新年插畫", fit: "cover", dark: false }
+        ]
+      },
+      works: {
+        type: "single",
+        tag: "Selected Works / 作品",
+        title: "從<span>平面</span>走向動態",
+        text: "作品集彙整四大主題：專題視覺與周邊、3D 場景渲染、黑糰節日插畫，以及其他角色與標準字實驗。點選下方分類標籤即可快速瀏覽並點擊放大檢視。",
+        slides: [
+          { src: "專題/01周邊商品/B 門票/橫 門票正面.png", alt: "周邊門票設計", fit: "contain", dark: false },
+          { src: "2D動畫/分鏡/分鏡19.png", alt: "無盡鳥籠分鏡", fit: "cover", dark: true },
+          { src: "專題/01周邊商品/E 貼圖/全.PNG", alt: "小百貼圖全套", fit: "contain", dark: false },
+          { src: "黑糰/黑團07.jpg", alt: "黑糰明信片", fit: "cover", dark: false }
+        ]
+      }
+    };
+
+    const ZOOM_WORKS = [
+      WORKS.find((w) => w.src === "專題/海報/海報.jpg"),
+      WORKS.find((w) => w.src === "專題/展板/展版.jpg")
+    ];
+
+    const CAROUSEL_WORKS = [
+      WORKS.find((w) => w.src === "2D動畫/分鏡/分鏡08.png"),
+      WORKS.find((w) => w.src === "2D動畫/分鏡/分鏡19.png"),
+      WORKS.find((w) => w.src === "黑糰/黑團01.jpg"),
+      WORKS.find((w) => w.src === "黑糰/黑團02.jpg"),
+      WORKS.find((w) => w.src === "黑糰/黑團07.jpg"),
+      WORKS.find((w) => w.src === "專題/01周邊商品/D 明信片/明信片 橫-正面01.png"),
+      WORKS.find((w) => w.src === "專題/01周邊商品/A 名牌/工作證 名牌.png"),
+      WORKS.find((w) => w.src === "3D/小房間05-晚上.png")
+    ];
+
+    /* ============================================================
+       首屏切換與自動輪播
+    ============================================================ */
+    let heroTimers = [];
+    const heroContent = document.getElementById("heroContent");
+    const crumbBtns = document.querySelectorAll(".crumb-btn");
+
+    function clearHeroTimers() {
+      heroTimers.forEach((id) => window.clearInterval(id));
+      heroTimers = [];
+    }
+
+    function createCarouselBox(slides) {
+      const wrap = document.createElement("div");
+      wrap.className = "hero-media" + (slides[0].dark ? " dark-frame" : "");
+      let idx = 0;
+
+      const els = slides.map((s, i) => {
+        const slide = document.createElement("div");
+        slide.className = `hero-slide fit-${s.fit}` + (i === 0 ? " active" : "");
+        const img = document.createElement("img");
+        img.src = s.src;
+        img.alt = s.alt;
+        slide.appendChild(img);
+        wrap.appendChild(slide);
+        return slide;
+      });
+
+      const dotsWrap = document.createElement("div");
+      dotsWrap.className = "hero-dots";
+      const dots = slides.map((_, i) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "hero-dot" + (i === 0 ? " active" : "");
+        d.setAttribute("aria-label", `切換第 ${i + 1} 張圖片`);
+        d.addEventListener("click", (e) => {
+          e.stopPropagation();
+          show(i);
+        });
+        dotsWrap.appendChild(d);
+        return d;
+      });
+      wrap.appendChild(dotsWrap);
+
+      function show(next) {
+        idx = (next + slides.length) % slides.length;
+        els.forEach((el, i) => el.classList.toggle("active", i === idx));
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+        wrap.classList.toggle("dark-frame", Boolean(slides[idx].dark));
+      }
+
+      wrap.addEventListener("click", () => {
+        const current = slides[idx];
+        const matchIdx = WORKS.findIndex((w) => w.src === current.src);
+        if (matchIdx >= 0) openLightboxWithList(WORKS, matchIdx);
+      });
+
+      let paused = false;
+      wrap.addEventListener("mouseenter", () => { paused = true; });
+      wrap.addEventListener("mouseleave", () => { paused = false; });
+
+      const timer = window.setInterval(() => {
+        if (!paused) show(idx + 1);
+      }, 3600);
+      heroTimers.push(timer);
+
+      return wrap;
+    }
+
+    function renderHero(modeKey) {
+      clearHeroTimers();
+      crumbBtns.forEach((b) => {
+        const active = b.dataset.mode === modeKey;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      const data = HERO_MODES[modeKey];
+      heroContent.innerHTML = "";
+
+      if (data.type === "dual") {
+        const grid = document.createElement("div");
+        grid.className = "hero-dual";
+        data.cards.forEach((c) => {
+          const card = document.createElement("article");
+          card.className = "hero-card";
+          card.appendChild(createCarouselBox(c.slides));
+          const tag = document.createElement("p");
+          tag.className = "hero-card-tag";
+          tag.textContent = c.tag;
+          const h = document.createElement("h2");
+          h.className = "hero-card-title";
+          h.textContent = c.title;
+          const p = document.createElement("p");
+          p.className = "hero-card-text";
+          p.textContent = c.text;
+          card.append(tag, h, p);
+          grid.appendChild(card);
+        });
+        heroContent.appendChild(grid);
+      } else {
+        const single = document.createElement("div");
+        single.className = "hero-single";
+        single.appendChild(createCarouselBox(data.slides));
+        const info = document.createElement("div");
+        info.className = "hero-card";
+        const tag = document.createElement("p");
+        tag.className = "hero-card-tag";
+        tag.textContent = data.tag;
+        const h = document.createElement("h1");
+        h.className = "hero-single-title";
+        h.innerHTML = data.title;
+        const p = document.createElement("p");
+        p.className = "hero-card-text";
+        p.textContent = data.text;
+        info.append(tag, h, p);
+        single.appendChild(info);
+        heroContent.appendChild(single);
+      }
+    }
+
+    crumbBtns.forEach((btn) => {
+      btn.addEventListener("click", () => renderHero(btn.dataset.mode));
+    });
+
+    /* ============================================================
+       分類篩選 + 4 欄卡片展示（兩組呈現）
+    ============================================================ */
+    const filterCategories = ["全部", "專題", "3D", "黑糰", "其它"];
+    let activeCategory = "全部";
+    let dynamicMode = false;
+
+    const filterPills = document.getElementById("filterPills");
+    const galleryRows = document.getElementById("galleryRows");
+    const motionToggle = document.getElementById("motionToggle");
+
+    function renderFilters() {
+      filterPills.innerHTML = "";
+      filterCategories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(cat === activeCategory));
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderGallery();
+        });
+        filterPills.appendChild(btn);
+      });
+    }
+
+    function createWorkCard(work, onClick) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "work-card";
+
+      const thumb = document.createElement("div");
+      thumb.className = `work-thumb bg-${work.bg} fit-${work.fit}`;
+
+      const img = document.createElement("img");
+      img.src = work.src;
+      img.alt = work.title;
+      img.loading = "lazy";
+      thumb.appendChild(img);
+
+      const badge = document.createElement("span");
+      badge.className = "work-badge";
+      badge.textContent = work.category;
+      thumb.appendChild(badge);
+
+      const title = document.createElement("h3");
+      title.className = "work-title";
+      title.textContent = work.title;
+
+      const desc = document.createElement("p");
+      desc.className = "work-desc";
+      desc.textContent = work.desc;
+
+      card.append(thumb, title, desc);
+      card.addEventListener("click", onClick);
+      return card;
+    }
+
+    function renderGallery() {
+      galleryRows.innerHTML = "";
+      const list = activeCategory === "全部"
+        ? [
+            WORKS[0], WORKS[1], WORKS[2], WORKS[3],
+            WORKS[10], WORKS[12], WORKS[15], WORKS[16]
+          ]
+        : WORKS.filter((w) => w.category === activeCategory);
+
+      const chunks = [];
+      for (let i = 0; i < list.length; i += 4) {
+        chunks.push(list.slice(i, i + 4));
+      }
+
+      chunks.forEach((group, groupIdx) => {
+        const block = document.createElement("div");
+        block.className = "works-row-block";
+
+        if (groupIdx > 0) {
+          const cap = document.createElement("p");
+          cap.className = "row-caption";
+          cap.textContent = "點擊畫面圖片可放大檢視細節，或切換上方動態模式預覽不同作品節奏";
+          block.appendChild(cap);
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "works-grid-4" + (dynamicMode ? " dynamic-mode" : "");
+
+        group.forEach((work) => {
+          const idx = list.indexOf(work);
+          grid.appendChild(createWorkCard(work, () => openLightboxWithList(list, idx)));
+        });
+
+        block.appendChild(grid);
+        galleryRows.appendChild(block);
+      });
+    }
+
+    motionToggle.addEventListener("click", () => {
+      dynamicMode = !dynamicMode;
+      motionToggle.classList.toggle("active", dynamicMode);
+      motionToggle.setAttribute("aria-pressed", String(dynamicMode));
+      motionToggle.textContent = dynamicMode ? "動態模式：開" : "動態模式：關";
+      galleryRows.querySelectorAll(".works-grid-4").forEach((g) => {
+        g.classList.toggle("dynamic-mode", dynamicMode);
+      });
+    });
+
+    /* 導覽與尾頁跳轉 */
+    function jumpToFilter(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderGallery();
+      document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+      setMobileMenu(false);
+    }
+
+    document.querySelectorAll("[data-filter-jump]").forEach((el) => {
+      el.addEventListener("click", () => jumpToFilter(el.dataset.filterJump));
+    });
+
+    document.querySelectorAll("[data-hero-jump]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const mode = el.dataset.heroJump;
+        renderHero(mode);
+        setMobileMenu(false);
+      });
+    });
+
+    document.getElementById("brandHome").addEventListener("click", () => renderHero("home"));
+    document.getElementById("jumpStoryboard").addEventListener("click", () => {
+      document.getElementById("storyboard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* 手機版選單 */
+    const navToggle = document.getElementById("navToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const worksNavItem = document.getElementById("worksNavItem");
+    const worksDropdownBtn = document.getElementById("worksDropdownBtn");
+
+    function setMobileMenu(open) {
+      navToggle.setAttribute("aria-expanded", String(open));
+      mobileMenu.classList.toggle("open", open);
+    }
+
+    navToggle.addEventListener("click", () => {
+      setMobileMenu(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    worksDropdownBtn.addEventListener("click", () => {
+      const open = worksNavItem.classList.toggle("open");
+      worksDropdownBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!worksNavItem.contains(e.target)) {
+        worksNavItem.classList.remove("open");
+        worksDropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    /* ============================================================
+       2D 動畫預告片控制
+    ============================================================ */
+    const trailerVideo = document.getElementById("trailerVideo");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const videoProgress = document.getElementById("videoProgress");
+    const videoProgressFill = document.getElementById("videoProgressFill");
+
+    playPauseBtn.addEventListener("click", () => {
+      if (trailerVideo.paused) {
+        trailerVideo.play();
+        playPauseBtn.textContent = "暫停";
+      } else {
+        trailerVideo.pause();
+        playPauseBtn.textContent = "播放";
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      trailerVideo.muted = !trailerVideo.muted;
+      muteBtn.textContent = trailerVideo.muted ? "開啟聲音" : "靜音";
+    });
+
+    trailerVideo.addEventListener("timeupdate", () => {
+      if (!trailerVideo.duration) return;
+      videoProgressFill.style.width = `${(trailerVideo.currentTime / trailerVideo.duration) * 100}%`;
+    });
+
+    videoProgress.addEventListener("click", (e) => {
+      if (!trailerVideo.duration) return;
+      const rect = videoProgress.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      trailerVideo.currentTime = ratio * trailerVideo.duration;
+    });
+
+    /* ============================================================
+       2 欄觸碰縮放細節圖片
+    ============================================================ */
+    const zoomGrid = document.getElementById("zoomGrid");
+
+    ZOOM_WORKS.forEach((work, i) => {
+      const card = document.createElement("article");
+      card.className = "zoom-card" + (work.bg === "white" ? " light" : "");
+
+      const stage = document.createElement("div");
+      stage.className = "zoom-stage";
+
+      const img = document.createElement("img");
+      img.src = work.src;
+      img.alt = work.title;
+      stage.appendChild(img);
+
+      const tag = document.createElement("span");
+      tag.className = "zoom-tag";
+      tag.textContent = "移動游標放大";
+      stage.appendChild(tag);
+
+      function updateOrigin(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * 100;
+        const y = ((clientY - rect.top) / rect.height) * 100;
+        img.style.transformOrigin = `${x}% ${y}%`;
+      }
+
+      stage.addEventListener("mouseenter", (e) => {
+        stage.classList.add("zooming");
+        updateOrigin(e.clientX, e.clientY);
+      });
+      stage.addEventListener("mousemove", (e) => updateOrigin(e.clientX, e.clientY));
+      stage.addEventListener("mouseleave", () => {
+        stage.classList.remove("zooming");
+        img.style.transformOrigin = "center center";
+      });
+      stage.addEventListener("click", () => openLightboxWithList(ZOOM_WORKS, i));
+
+      const info = document.createElement("div");
+      info.className = "zoom-info";
+      const h = document.createElement("h3");
+      h.className = "zoom-title";
+      h.textContent = work.title;
+      const p = document.createElement("p");
+      p.className = "zoom-desc";
+      p.textContent = work.desc;
+      info.append(h, p);
+
+      card.append(stage, info);
+      zoomGrid.appendChild(card);
+    });
+
+    /* ============================================================
+       水平自動滾動 + 左右拖曳輪播（懸停暫停）
+    ============================================================ */
+    const viewport = document.getElementById("carouselViewport");
+    const track = document.getElementById("carouselTrack");
+
+    const doubled = [...CAROUSEL_WORKS, ...CAROUSEL_WORKS];
+    doubled.forEach((work, i) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "slide-card";
+
+      const thumb = document.createElement("div");
+      thumb.className = `slide-thumb ${work.bg === "black" ? "dark" : ""} ${work.fit === "contain" ? "contain" : ""}`;
+      const img = document.createElement("img");
+      img.src = work.src;
+      img.alt = work.title;
+      img.loading = "lazy";
+      thumb.appendChild(img);
+
+      const body = document.createElement("div");
+      body.className = "slide-body";
+      const cat = document.createElement("span");
+      cat.className = "slide-cat";
+      cat.textContent = work.category;
+      const h = document.createElement("h3");
+      h.className = "slide-title";
+      h.textContent = work.title;
+      const p = document.createElement("p");
+      p.className = "slide-desc";
+      p.textContent = work.desc;
+      body.append(cat, h, p);
+
+      card.append(thumb, body);
+      card.addEventListener("click", () => {
+        if (movedDistance > 8) return;
+        openLightboxWithList(CAROUSEL_WORKS, i % CAROUSEL_WORKS.length);
+      });
+      track.appendChild(card);
+    });
+
+    let isHovered = false;
+    let isDragging = false;
+    let startX = 0;
+    let startScroll = 0;
+    let movedDistance = 0;
+
+    viewport.addEventListener("mouseenter", () => { isHovered = true; });
+    viewport.addEventListener("mouseleave", () => { isHovered = false; isDragging = false; viewport.classList.remove("dragging"); });
+
+    viewport.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      movedDistance = 0;
+      startX = e.clientX;
+      startScroll = viewport.scrollLeft;
+      viewport.classList.add("dragging");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      movedDistance = Math.abs(dx);
+      viewport.scrollLeft = startScroll - dx;
+    });
+
+    window.addEventListener("pointerup", () => {
+      isDragging = false;
+      viewport.classList.remove("dragging");
+    });
+
+    function tickCarousel() {
+      const half = track.scrollWidth / 2;
+      if (!isHovered && !isDragging && half > 0) {
+        viewport.scrollLeft += 0.65;
+      }
+      if (half > 0) {
+        if (viewport.scrollLeft >= half) viewport.scrollLeft -= half;
+        if (viewport.scrollLeft < 0) viewport.scrollLeft += half;
+      }
+      window.requestAnimationFrame(tickCarousel);
+    }
+
+    /* ============================================================
+       燈箱檢視
+    ============================================================ */
+    let lbList = [];
+    let lbIndex = 0;
+    const lightbox = document.getElementById("lightbox");
+    const lbStage = document.getElementById("lbStage");
+    const lbImage = document.getElementById("lbImage");
+    const lbCategory = document.getElementById("lbCategory");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbDesc = document.getElementById("lbDesc");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbClose = document.getElementById("lbClose");
+    const lbBody = document.getElementById("lbBody");
+
+    function updateLightbox() {
+      const w = lbList[lbIndex];
+      if (!w) return;
+      lbImage.src = w.src;
+      lbImage.alt = w.title;
+      lbStage.className = "lightbox-stage" + (w.bg === "white" ? " bg-white" : "");
+      lbCategory.textContent = w.category;
+      lbTitle.textContent = w.title;
+      lbDesc.textContent = w.desc;
+      lbCounter.textContent = `${String(lbIndex + 1).padStart(2, "0")} / ${String(lbList.length).padStart(2, "0")}`;
+    }
+
+    function openLightboxWithList(list, index) {
+      lbList = list;
+      lbIndex = index;
+      updateLightbox();
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    function stepLightbox(delta) {
+      if (!lbList.length) return;
+      lbIndex = (lbIndex + delta + lbList.length) % lbList.length;
+      updateLightbox();
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+    lbBody.addEventListener("click", (e) => {
+      if (e.target === lbBody || e.target === lbStage) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    /* 複製信箱 */
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const footerEmail = document.getElementById("footerEmail");
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = footerEmail.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      copyEmailBtn.textContent = "已複製";
+      window.setTimeout(() => { copyEmailBtn.textContent = "複製信箱"; }, 1800);
+    });
+
+    /* 初始化 */
+    renderHero("home");
+    renderFilters();
+    renderGallery();
+    window.requestAnimationFrame(tickCarousel);
+  </script>
+</body>
+</html>
